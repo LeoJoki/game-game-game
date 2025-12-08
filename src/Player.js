@@ -10,7 +10,7 @@ export default class Player extends GameObject {
         this.velocityY = 0
 
         // Rörelsehastighet (hur snabbt spelaren accelererar/rör sig)
-        this.moveSpeed = 0.5
+        this.moveSpeed = 0.25
         this.directionX = 0
         this.directionY = 0
     }
@@ -19,21 +19,27 @@ export default class Player extends GameObject {
         // Styr spelaren med piltangenterna
         if (this.game.inputHandler.keys.has('ArrowUp')) {
             this.velocityY = -this.moveSpeed
-            this.directionY = -1
+            this.directionY = -0.5
         } else if (this.game.inputHandler.keys.has('ArrowDown')) {
             this.velocityY = this.moveSpeed
-            this.directionY = 1
+            this.directionY = 0.5
         } else {
             this.velocityY = 0
             this.directionY = 0
         }
 
+        if (this.game.inputHandler.keys.has('Shift')) {
+            this.moveSpeed = 0.5
+        } else {
+            this.moveSpeed = 0.25
+        }
+
         if (this.game.inputHandler.keys.has('ArrowLeft')) {
             this.velocityX = -this.moveSpeed
-            this.directionX = -1
+            this.directionX = -0.5
         } else if (this.game.inputHandler.keys.has('ArrowRight')) {
             this.velocityX = this.moveSpeed
-            this.directionX = 1
+            this.directionX = 0.5
         } else {
             this.velocityX = 0
             this.directionX = 0
@@ -48,6 +54,13 @@ export default class Player extends GameObject {
         // Rita spelaren som en rektangel
         ctx.fillStyle = this.color
         ctx.fillRect(this.x, this.y, this.width, this.height)
+
+        if (this.game.inputHandler.keys.has('Shift')) {
+            ctx.fillStyle = 'blue'
+            ctx.fillRect(this.x, this.y, this.width, this.height)
+
+            ctx.fillRect(this.x-this.velocityX*25, this.y-this.velocityY*25+2, this.width*0.9, this.height*0.9)
+        }
 
         // Rita ögon
         ctx.fillStyle = 'white'
